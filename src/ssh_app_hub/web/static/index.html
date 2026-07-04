@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SSH App Hub</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>SSH App Hub</h1>
+        <p id="version">v0.1.0</p>
+      </div>
+      <div id="api-status" class="status">offline</div>
+    </header>
+    <main class="layout">
+      <section id="token-panel" class="panel token-panel">
+        <label for="token-input">API token</label>
+        <div class="inline">
+          <input id="token-input" type="password" autocomplete="off">
+          <button id="save-token" type="button">Save</button>
+        </div>
+      </section>
+      <aside class="panel sidebar">
+        <h2>Hosts</h2>
+        <div class="host-form">
+          <label for="alias-input">SSH alias</label>
+          <input id="alias-input" list="alias-options" autocomplete="off">
+          <datalist id="alias-options"></datalist>
+          <button id="scan-button" type="button">Scan</button>
+        </div>
+        <div id="hosts-list" class="list"></div>
+      </aside>
+      <section class="content">
+        <section class="panel table-panel">
+          <h2>Apps</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Type</th>
+                  <th>Remote target</th>
+                  <th>Source</th>
+                  <th>Confidence</th>
+                  <th>Last seen</th>
+                  <th>Open</th>
+                </tr>
+              </thead>
+              <tbody id="apps-body"></tbody>
+            </table>
+          </div>
+        </section>
+        <section class="panel table-panel">
+          <h2>Tunnels</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Local URL</th>
+                  <th>App</th>
+                  <th>Status</th>
+                  <th>PID</th>
+                  <th>Stop</th>
+                </tr>
+              </thead>
+              <tbody id="tunnels-body"></tbody>
+            </table>
+          </div>
+        </section>
+        <section id="messages" class="messages"></section>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>
